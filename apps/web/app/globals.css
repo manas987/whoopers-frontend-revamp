@@ -124,14 +124,18 @@ body::after {
   gap: 14px;
   padding: 6px 6px 6px 20px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--card);
-  transition: background 0.2s;
+  /* white glass with a yellow button, like the search bar, so it belongs to the light page */
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px -10px rgba(22, 20, 17, 0.25);
+  color: var(--ink);
+  transition: background 0.2s, box-shadow 0.2s;
 }
-.cta:hover { background: #2c2924; }
+.cta:hover { background: #fff; box-shadow: 0 10px 26px -12px rgba(22, 20, 17, 0.35); }
 .cta span { display: flex; flex-direction: column; gap: 1px; line-height: 1.15; }
 .cta b { font-size: 15px; font-weight: 500; }
-.cta small { font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; opacity: 0.55; }
+.cta small { font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; color: var(--soft); }
 .cta i {
   display: grid;
   place-items: center;
@@ -261,7 +265,6 @@ h1 em {
   letter-spacing: -0.035em;
 }
 .voices h2 span { color: var(--faint); }
-.voices header p { max-width: 30ch; margin: 0 0 6px; font-size: 16px; line-height: 1.5; color: var(--soft); }
 /* Reviews as postcards tossed on a table, a little overlapped and askew. Hovering one picks it
    up: it comes to the top and straightens. */
 .postcards {
@@ -270,14 +273,15 @@ h1 em {
   margin-top: clamp(40px, 6vh, 64px);
   padding: 12px 0 20px;
 }
-.postcard {
-  position: relative;
+/* The slot stays put and takes the hover; the card inside it is what tilts and lifts, so its
+   moving edges never slip out from under the cursor and flicker. */
+.postcard { position: relative; display: flex; flex: 1; max-width: 470px; margin: 0 -14px; }
+.postcard > figure {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   flex: 1;
-  max-width: 470px;
   aspect-ratio: 3 / 2;
-  margin: 0 -14px;
+  margin: 0;
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -287,9 +291,12 @@ h1 em {
   transition: rotate 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), translate 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 /* each card lies on the one to its left, so only stamps get covered, never the writing */
-.postcard:nth-child(2) { rotate: 2.2deg; translate: 0 14px; z-index: 1; }
-.postcard:nth-child(3) { rotate: -1.4deg; translate: 0 -6px; z-index: 2; }
-.postcard:hover { z-index: 3; rotate: 0deg; translate: 0 -8px; }
+.postcard:nth-child(2) { z-index: 1; }
+.postcard:nth-child(2) > figure { rotate: 2.2deg; translate: 0 14px; }
+.postcard:nth-child(3) { z-index: 2; }
+.postcard:nth-child(3) > figure { rotate: -1.4deg; translate: 0 -6px; }
+.postcard:hover { z-index: 3; }
+.postcard:hover > figure { rotate: 0deg; translate: 0 -8px; }
 /* the message, handwritten */
 .postcard blockquote {
   margin: 0;
@@ -375,11 +382,12 @@ h1 em {
   text-transform: uppercase;
   color: var(--soft);
 }
+/* Booking promises as rubber stamps inked under the postcards, in the postmark's voice. */
 .promises {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: 14px 22px;
   margin: clamp(48px, 7vh, 72px) 0 0;
   padding: 0;
   list-style: none;
@@ -387,34 +395,27 @@ h1 em {
 .promises li {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 18px 8px 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  font-size: 15px;
-  font-weight: 500;
+  gap: 8px;
+  padding: 7px 14px;
+  font-family: var(--f-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
 }
-.promises i {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--yellow);
-}
-/* Partner logos were made for a dark ground, so they get one: an ink band like the Enquire button. */
+.promises li:nth-child(odd) { rotate: -1.5deg; }
+.promises li:nth-child(even) { rotate: 1.2deg; }
+.promises i { display: grid; }
+/* Partners as a sheet of stamps: each logo on its own dark perforated stamp, like the postcards'. */
 .partners {
   display: flex;
   align-items: center;
   gap: clamp(24px, 4vw, 56px);
-  margin-top: clamp(48px, 7vh, 72px);
-  padding: 22px 22px 22px clamp(24px, 3vw, 40px);
-  border-radius: 28px;
-  background: var(--ink);
-  color: var(--card);
+  margin-top: clamp(56px, 8vh, 88px);
+  padding-top: clamp(32px, 5vh, 48px);
+  border-top: 1.5px dashed var(--color-line-strong);
 }
-.partners p { flex: none; max-width: 22ch; margin: 0; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.6); }
+.partners p { flex: none; max-width: 22ch; margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft); }
 .partners p b {
   display: block;
   margin-bottom: 2px;
@@ -422,26 +423,42 @@ h1 em {
   font-size: 30px;
   font-weight: 400;
   line-height: 1;
-  color: var(--card);
+  color: var(--ink);
 }
 .partners ul {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  gap: 14px;
   flex: 1;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.partners li { display: grid; place-items: center; }
+.partners li { filter: drop-shadow(0 2px 3px rgba(22, 20, 17, 0.18)); }
+/* the stamp lifts, not the li, so the hover area stays put and the edge doesn't flicker */
+.partners li > div { transition: translate 0.3s; }
+.partners li:hover > div { translate: 0 -4px; }
+.partners li > div {
+  display: grid;
+  place-items: center;
+  padding: 16px 12px;
+  background: var(--ink);
+  -webkit-mask:
+    radial-gradient(circle 3px at 4px 4px, #0000 92%, #000) -4px -4px / 8px 8px round,
+    linear-gradient(#000 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+  mask:
+    radial-gradient(circle 3px at 4px 4px, #0000 92%, #000) -4px -4px / 8px 8px round,
+    linear-gradient(#000 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+}
 .partners img { width: 100%; max-width: 150px; height: auto; }
 @media (max-width: 880px) {
   .proof { gap: 2px 14px; border-radius: 16px; }
   .proof span + span::before { content: none; }
   .postcards { flex-direction: column; align-items: center; gap: 18px; }
-  .postcard { width: 100%; margin: 0; aspect-ratio: auto; min-height: 230px; }
+  .postcard { width: 100%; max-width: none; margin: 0; }
+  .postcard > figure { aspect-ratio: auto; min-height: 230px; }
   .postmark { width: 104px; top: 40px; right: 4px; }
-  .promises { flex-direction: column; align-items: stretch; }
+  .promises { flex-direction: column; align-items: center; }
   .partners { flex-direction: column; align-items: flex-start; }
   .partners ul { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
 }

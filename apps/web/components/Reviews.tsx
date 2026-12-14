@@ -14,14 +14,14 @@ export function Reviews() {
           <br />
           <span>common room.</span>
         </h2>
-        <p>What backpackers tell us after they check out.</p>
       </header>
 
       <div className="postcards">
         {REVIEWS.map((r) => {
           const d = DESTS.find((x) => x.name === r.stay)!;
           return (
-            <figure key={r.name} className="postcard">
+            <div key={r.name} className="postcard">
+              <figure>
               <blockquote>{r.quote}</blockquote>
               <div className="back">
                 <div className="stamp" aria-hidden>
@@ -36,7 +36,8 @@ export function Reviews() {
                   <small>★★★★★ on {r.source}</small>
                 </figcaption>
               </div>
-            </figure>
+              </figure>
+            </div>
           );
         })}
       </div>
@@ -45,7 +46,7 @@ export function Reviews() {
         {POLICIES.map((p) => (
           <li key={p}>
             <i aria-hidden>
-              <Check size={13} strokeWidth={3} />
+              <Check size={14} strokeWidth={2.5} />
             </i>
             {p}
           </li>
@@ -60,8 +61,10 @@ export function Reviews() {
         <ul>
           {PARTNERS.map((p) => (
             <li key={p.name}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.logo} alt={p.name} width={150} height={80} loading="lazy" />
+              <div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.logo} alt={p.name} width={150} height={80} loading="lazy" />
+              </div>
             </li>
           ))}
         </ul>
