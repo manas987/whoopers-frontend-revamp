@@ -1,0 +1,12 @@
+{
+  "name": "whoopers",
+  "private": true,
+  "packageManager": "pnpm@11.5.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  }
+}
