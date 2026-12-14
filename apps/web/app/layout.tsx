@@ -11,6 +11,7 @@ const mono = Fragment_Mono({ subsets: ['latin'], weight: '400', variable: '--f-m
 const hand = Gamja_Flower({ subsets: ['latin'], weight: '400', variable: '--f-hand' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://web-blue-nu-35.vercel.app'),
   title: 'Whoopers: themed hostels for backpackers',
   description: 'Themed hostels in Kasol, Tosh, Jibhi, Manali, Bir and Palolem. Check in solo, check out with a flock.',
 };
