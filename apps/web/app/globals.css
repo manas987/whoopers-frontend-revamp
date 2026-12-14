@@ -218,6 +218,234 @@ h1 em {
   will-change: translate;
 }
 
+/* ---------- proof under the search ---------- */
+/* Frosted like the footer's credits, as it sits on the faded top of the print. */
+.proof {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 14px 0 0;
+  padding: 7px 16px;
+  border: 1px solid rgba(22, 20, 17, 0.08);
+  border-radius: 999px;
+  background: rgba(248, 248, 246, 0.72);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  font-size: 13px;
+  color: var(--soft);
+}
+.proof span + span::before { content: '·'; margin: 0 10px; color: var(--faint); }
+.proof b { font-weight: 600; color: var(--ink); }
+
+/* ---------- reviews ---------- */
+.voices {
+  position: relative;
+  z-index: 5;
+  padding: clamp(80px, 13vh, 150px) var(--pad) clamp(72px, 11vh, 120px);
+}
+.voices header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+}
+.voices h2 {
+  margin: 0;
+  font-family: var(--f-hand), var(--f-sans), sans-serif;
+  font-size: clamp(2.6rem, 5.4vw, 5.6rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.voices h2 span { color: var(--faint); }
+.voices header p { max-width: 30ch; margin: 0 0 6px; font-size: 16px; line-height: 1.5; color: var(--soft); }
+/* Reviews as postcards tossed on a table, a little overlapped and askew. Hovering one picks it
+   up: it comes to the top and straightens. */
+.postcards {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(40px, 6vh, 64px);
+  padding: 12px 0 20px;
+}
+.postcard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  flex: 1;
+  max-width: 470px;
+  aspect-ratio: 3 / 2;
+  margin: 0 -14px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(22, 20, 17, 0.08), 0 24px 40px -26px rgba(22, 20, 17, 0.45);
+  rotate: -3deg;
+  transition: rotate 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), translate 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+/* each card lies on the one to its left, so only stamps get covered, never the writing */
+.postcard:nth-child(2) { rotate: 2.2deg; translate: 0 14px; z-index: 1; }
+.postcard:nth-child(3) { rotate: -1.4deg; translate: 0 -6px; z-index: 2; }
+.postcard:hover { z-index: 3; rotate: 0deg; translate: 0 -8px; }
+/* the message, handwritten */
+.postcard blockquote {
+  margin: 0;
+  padding-right: 18px;
+  border-right: 1px solid var(--line);
+  font-family: var(--f-hand), var(--f-sans), sans-serif;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.postcard .back { position: relative; display: flex; flex-direction: column; padding-left: 18px; }
+/* a perforated stamp: holes punched round the edge with a mask, the place's photo inside */
+.stamp {
+  align-self: flex-end;
+  rotate: 3deg;
+  /* on the wrapper, so the mask below doesn't cut the shadow that shows the punched edge */
+  filter: drop-shadow(0 0 0.6px rgba(22, 20, 17, 0.5)) drop-shadow(0 2px 2px rgba(22, 20, 17, 0.12));
+}
+.stamp > div {
+  width: 74px;
+  height: 90px;
+  padding: 7px;
+  background: var(--card);
+  -webkit-mask:
+    radial-gradient(circle 3px at 4px 4px, #0000 92%, #000) -4px -4px / 8px 8px round,
+    linear-gradient(#000 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+  mask:
+    radial-gradient(circle 3px at 4px 4px, #0000 92%, #000) -4px -4px / 8px 8px round,
+    linear-gradient(#000 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+}
+.stamp span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  filter: saturate(1.15);
+}
+/* a halftone screen over the stamp, like the hero print */
+.stamp span::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: radial-gradient(rgba(22, 20, 17, 0.28) 0.8px, transparent 1.1px) 0 0 / 3px 3px;
+}
+.postmark {
+  position: absolute;
+  top: 34px;
+  right: 34px;
+  width: 150px;
+  fill: none;
+  stroke: rgba(22, 20, 17, 0.55);
+  stroke-width: 1.3;
+  rotate: -14deg;
+  mix-blend-mode: multiply;
+}
+.postmark text {
+  fill: rgba(22, 20, 17, 0.6);
+  stroke: none;
+  font-family: var(--f-mono);
+  font-size: 7.4px;
+  letter-spacing: 0.08em;
+}
+.postmark .year { font-size: 10px; }
+/* the address lines */
+.postcard figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+.postcard figcaption span {
+  padding: 2px 0 3px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--f-hand), var(--f-sans), sans-serif;
+  font-size: 20px;
+  line-height: 1.1;
+}
+.postcard figcaption small {
+  margin-top: 8px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.promises {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: clamp(48px, 7vh, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.promises li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 15px;
+  font-weight: 500;
+}
+.promises i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+/* Partner logos were made for a dark ground, so they get one: an ink band like the Enquire button. */
+.partners {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(48px, 7vh, 72px);
+  padding: 22px 22px 22px clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--card);
+}
+.partners p { flex: none; max-width: 22ch; margin: 0; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.6); }
+.partners p b {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--f-hand), var(--f-sans), sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--card);
+}
+.partners ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.partners li { display: grid; place-items: center; }
+.partners img { width: 100%; max-width: 150px; height: auto; }
+@media (max-width: 880px) {
+  .proof { gap: 2px 14px; border-radius: 16px; }
+  .proof span + span::before { content: none; }
+  .postcards { flex-direction: column; align-items: center; gap: 18px; }
+  .postcard { width: 100%; margin: 0; aspect-ratio: auto; min-height: 230px; }
+  .postmark { width: 104px; top: 40px; right: 4px; }
+  .promises { flex-direction: column; align-items: stretch; }
+  .partners { flex-direction: column; align-items: flex-start; }
+  .partners ul { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+}
+
 /* ---------- footer ---------- */
 .foot {
   position: relative;
@@ -314,7 +542,7 @@ h1 em {
 .foot-grid nav { display: flex; flex-direction: column; gap: 9px; }
 .foot-grid nav a { width: fit-content; font-size: 15px; color: var(--ink); }
 .foot-grid nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.foot h3, .press span, .legal {
+.foot h3, .legal {
   margin: 0;
   font-family: var(--f-mono);
   font-size: 11px;
@@ -324,7 +552,7 @@ h1 em {
   color: var(--soft);
 }
 .foot h3 { margin-bottom: 6px; }
-/* The closing print, full bleed, with the press row and the legal line laid over it on frosted
+/* The closing print, full bleed, with the legal line laid over it on frosted
    paper so they stay readable over the dots. */
 .foot-end {
   position: relative;
@@ -338,34 +566,12 @@ h1 em {
   padding: clamp(56px, 9vh, 96px) var(--pad) 24px;
 }
 .foot .foot-end .foot-print { position: absolute; inset: 0; height: auto; }
-.press, .legal span {
+.legal span {
   position: relative;
   border: 1px solid rgba(22, 20, 17, 0.08);
   background: rgba(248, 248, 246, 0.72);
   -webkit-backdrop-filter: blur(10px) saturate(1.2);
   backdrop-filter: blur(10px) saturate(1.2);
-}
-.press {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  padding: 16px 30px;
-  border-radius: 999px;
-}
-.press span { flex: none; }
-.press ul {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--soft); /* a step darker than on bare paper: it sits over the print */
 }
 .legal { display: flex; justify-content: space-between; gap: 16px; margin: 0; }
 .legal span { padding: 8px 14px; border-radius: 999px; color: var(--ink); }
@@ -375,8 +581,6 @@ h1 em {
 }
 @media (max-width: 880px) {
   .foot-top { grid-template-columns: 1fr; }
-  .press { flex-direction: column; align-items: flex-start; gap: 14px; border-radius: 22px; padding: 18px 22px; }
-  .press ul { justify-content: flex-start; }
   .legal { flex-direction: column; align-items: flex-start; }
 }
 

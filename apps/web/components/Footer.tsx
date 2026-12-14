@@ -5,8 +5,6 @@ import { DESTS } from '@/lib/destinations';
 import { CraneMark } from './art';
 import { Print } from './Print';
 
-// ponytail: partners are typeset names, not logos. Swap in monochrome logo SVGs when we have them.
-const PARTNERS = ['Curly Tales', 'Hindustan Times', 'LBB', 'Radio City', 'Tripoto', 'SO Delhi'];
 const COLS: [string, string[]][] = [
   ['Hostels', DESTS.map((d) => d.name)],
   ['Company', ['About us', 'Contact us', 'Workations', 'Blogs']],
@@ -78,18 +76,9 @@ export function Footer() {
         ))}
       </div>
 
-      {/* The page opens on the mountains and closes on the beach, with the credits printed over it. */}
+      {/* The page opens on the mountains and closes on the beach, with the legal line printed over it. */}
       <div className="foot-end">
         <Print still className="print foot-print" src={beach.img} focus={beach.focus} cuts={beach.cuts} label={`${beach.name}, ${beach.region}`} />
-        <div className="press">
-          <span>As seen in</span>
-          <ul>
-            {PARTNERS.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
-        </div>
-
         <p className="legal">
           <span>© {new Date().getFullYear()} Whoopers. All rights reserved.</span>
           <span>From the mountains to the sea</span>

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Phone } from 'lucide-react';
 import { DESTS } from '@/lib/destinations';
+import { HOSTED, RATINGS } from '@/lib/trust';
 import { SearchCapsule } from './SearchCapsule';
 import { Print } from './Print';
 import { Birds, CraneMark } from './art';
@@ -50,6 +51,16 @@ export function Hero() {
           Six themed hostels across Himachal and South Goa. Bunk beds, bonfires, and a common room that never quite empties.
         </p>
         <SearchCapsule dest={id} onDest={setId} />
+        <p className="proof">
+          {RATINGS.map((r) => (
+            <span key={r.source}>
+              <b>★ {r.score}</b> on {r.source}
+            </span>
+          ))}
+          <span>
+            <b>{HOSTED.guests}</b> backpackers since {HOSTED.since}
+          </span>
+        </p>
       </div>
 
       <Print className="print" src={dest.img} focus={dest.focus} cuts={dest.cuts} label={`${dest.name}, ${dest.region}`} />
