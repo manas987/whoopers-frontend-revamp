@@ -6,6 +6,7 @@ import { HOSTED, RATINGS } from '@/lib/trust';
 import { SearchCapsule } from './SearchCapsule';
 import { Print } from './Print';
 import { Birds, CraneMark } from './art';
+import { Ambience } from './Ambience';
 
 export function Hero() {
   const [id, setId] = useState('tosh');
@@ -14,6 +15,7 @@ export function Hero() {
 
   return (
     <main className="hero">
+      <Ambience />
       <nav className="nav">
         <a href="#" className="brand" aria-label="Whoopers home">
           <CraneMark />
