@@ -15,7 +15,6 @@ export function Hero() {
 
   return (
     <main className="hero">
-      <Ambience />
       <nav className="nav">
         <a href="#" className="brand" aria-label="Whoopers home">
           <CraneMark />
@@ -66,6 +65,7 @@ export function Hero() {
       </div>
 
       <Print className="print" src={dest.img} focus={dest.focus} cuts={dest.cuts} label={`${dest.name}, ${dest.region}`} />
+      <Ambience />
     </main>
   );
 }

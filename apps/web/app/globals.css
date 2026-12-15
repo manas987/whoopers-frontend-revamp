@@ -222,6 +222,39 @@ h1 em {
   will-change: translate;
 }
 
+/* The sound toggle, captioned on the print's corner. The bars dance while it plays. */
+.sound {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  font-family: var(--f-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sound:hover { background: #fff; }
+.sound i { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
+.sound b { width: 2px; height: 100%; border-radius: 1px; background: currentColor; transform-origin: bottom; scale: 1 0.3; transition: scale 0.3s; }
+.sound[aria-pressed='true'] b { animation: eq 0.9s ease-in-out infinite alternate; }
+.sound b:nth-child(2) { animation-delay: -0.35s; }
+.sound b:nth-child(3) { animation-delay: -0.6s; }
+@keyframes eq { from { scale: 1 0.3; } to { scale: 1 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .sound[aria-pressed='true'] b { animation: none; scale: 1 0.8; }
+}
+
 /* ---------- proof under the search ---------- */
 /* Frosted like the footer's credits, as it sits on the faded top of the print. */
 .proof {
